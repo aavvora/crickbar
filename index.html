@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crickbar — Smart Cricket Calculations in Seconds</title>
+<meta name="description" content="Crickbar is a free cricket analytics platform with calculators for Net Run Rate, Required Run Rate, batting & bowling averages, strike rate, economy rate, DLS method, match projection and a full tournament mode.">
+<meta name="keywords" content="cricket calculator, run rate calculator, net run rate calculator, strike rate calculator, batting average calculator, bowling average calculator, DLS calculator, cricket statistics">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23115C36%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22%23E8FF6B%22 font-family=%22sans-serif%22 font-weight=%22800%22>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#/" class="brand" data-link>
+      <span class="brand-mark">CB</span>
+      <span class="brand-name">Crickbar</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#/" data-link>Home</a>
+      <a href="#/tools" data-link>Tools</a>
+      <a href="#/tournament" data-link class="nav-cta-link">Tournament Mode</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ============ HOME VIEW ============ -->
+<section class="view" id="view-home" data-view>
+
+  <section class="hero">
+    <div class="hero-scoreline" aria-hidden="true">
+      <span>CRR <b>6.42</b></span><span class="dot">•</span>
+      <span>RRR <b>8.10</b></span><span class="dot">•</span>
+      <span>NRR <b>+1.275</b></span><span class="dot">•</span>
+      <span>OVERS <b>34.2</b></span>
+    </div>
+    <h1 class="hero-title">Crickbar</h1>
+    <p class="hero-subtitle">Smart cricket calculations in seconds</p>
+
+    <form class="hero-search" id="heroSearch" role="search">
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><path d="M21 21l-4.3-4.3M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="heroSearchInput" placeholder="Search a calculator (NRR, DLS, Strike Rate, etc.)" autocomplete="off">
+    </form>
+    <div class="search-results" id="searchResults" hidden></div>
+
+    <a href="#/tools" data-link class="btn btn-primary hero-cta">Explore Tools</a>
+  </section>
+
+  <section class="section-soft">
+    <div class="section-head">
+      <h2>Calculators</h2>
+      <p>Ten focused tools. No clutter, no reload — just the number you came for.</p>
+    </div>
+    <div class="tool-grid" id="toolGrid"><!-- injected by app.js --></div>
+  </section>
+
+  <section class="section-white tournament-promo">
+    <div class="promo-card">
+      <div class="promo-text">
+        <span class="eyebrow">Tournament Mode</span>
+        <h2>Run your own league table, end to end</h2>
+        <p>Create a tournament, add your teams, log results as they happen, and watch the points table, NRR rankings and qualification scenarios update instantly.</p>
+        <a href="#/tournament" data-link class="btn btn-primary">Open Tournament Mode</a>
+      </div>
+      <div class="promo-visual" aria-hidden="true">
+        <div class="mini-table">
+          <div class="mini-row mini-head"><span>Team</span><span>Pts</span><span>NRR</span></div>
+          <div class="mini-row"><span>Strikers</span><span>14</span><span>+1.42</span></div>
+          <div class="mini-row"><span>Falcons</span><span>12</span><span>+0.88</span></div>
+          <div class="mini-row"><span>Riders</span><span>10</span><span>-0.21</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot ad-bottom" data-ad-slot="home-bottom">Ad slot</div>
+</section>
+
+<!-- ============ TOOLS INDEX VIEW ============ -->
+<section class="view" id="view-tools" data-view>
+  <div class="page-head">
+    <h1>All calculators</h1>
+    <p>Pick a tool below, or jump back to <a href="#/" data-link>search</a>.</p>
+  </div>
+  <div class="ad-slot ad-top" data-ad-slot="tools-top">Ad slot</div>
+  <div class="tool-grid tool-grid--page" id="toolGridFull"><!-- injected by app.js --></div>
+  <div class="ad-slot ad-bottom" data-ad-slot="tools-bottom">Ad slot</div>
+</section>
+
+<!-- ============ GENERIC CALCULATOR VIEW TEMPLATE (re-used by app.js) ============ -->
+<section class="view" id="view-calc" data-view>
+  <div class="calc-shell">
+    <a href="#/tools" data-link class="back-link">← All tools</a>
+    <div class="ad-slot ad-top" data-ad-slot="calc-top">Ad slot</div>
+
+    <div class="calc-head">
+      <span class="calc-icon" id="calcIcon"></span>
+      <div>
+        <h1 id="calcTitle">Calculator</h1>
+        <p id="calcSubtitle">Description</p>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="card calc-inputs">
+        <h2>Inputs</h2>
+        <form id="calcForm"><!-- injected per-tool by app.js --></form>
+      </div>
+
+      <div class="card calc-result" id="calcResultCard">
+        <h2>Result</h2>
+        <div id="calcResultBody" class="result-empty">Fill in the inputs to see your result.</div>
+        <div class="result-actions" id="resultActions" hidden>
+          <button type="button" class="btn btn-ghost" id="btnCopy">Copy result</button>
+          <button type="button" class="btn btn-ghost" id="btnShare">Share</button>
+          <button type="button" class="btn btn-ghost" id="btnReset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card calc-formula">
+      <h2>How it's calculated</h2>
+      <div id="calcFormulaBody"></div>
+    </div>
+
+    <div class="ad-slot ad-mid" data-ad-slot="calc-mid">Ad slot</div>
+  </div>
+</section>
+
+<!-- ============ TOURNAMENT MODE VIEW ============ -->
+<section class="view" id="view-tournament" data-view>
+  <div class="calc-shell">
+    <div class="calc-head">
+      <span class="calc-icon">🏆</span>
+      <div>
+        <h1>Tournament Mode</h1>
+        <p>Build a custom league, log results, and track who needs what to qualify.</p>
+      </div>
+    </div>
+
+    <div class="ad-slot ad-top" data-ad-slot="tourney-top">Ad slot</div>
+
+    <!-- Step 1: setup -->
+    <div class="card" id="tourneySetupCard">
+      <h2>1. Set up your tournament</h2>
+      <form id="tourneySetupForm" class="form-grid">
+        <label class="field">
+          <span>Tournament name</span>
+          <input type="text" id="tName" placeholder="e.g. My Local Cup 2026" required>
+        </label>
+        <label class="field">
+          <span>Number of teams</span>
+          <input type="number" id="tTeamCount" min="2" max="20" placeholder="e.g. 6" required>
+        </label>
+        <label class="field">
+          <span>Points — win</span>
+          <input type="number" id="tPtsWin" value="2" required>
+        </label>
+        <label class="field">
+          <span>Points — loss</span>
+          <input type="number" id="tPtsLoss" value="0" required>
+        </label>
+        <label class="field">
+          <span>Points — no result / tie</span>
+          <input type="number" id="tPtsDraw" value="1" required>
+        </label>
+        <div class="field field-full">
+          <button type="submit" class="btn btn-primary">Create tournament</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Step 2: dashboard, hidden until tournament created -->
+    <div id="tourneyDashboard" hidden>
+
+      <div class="tourney-title-row">
+        <h2 id="tourneyName">My Tournament</h2>
+        <button class="btn btn-ghost btn-sm" id="btnEditTeams">Add / rename teams</button>
+        <button class="btn btn-ghost btn-sm" id="btnResetTourney">Start over</button>
+      </div>
+
+      <div class="card" id="teamNamesCard">
+        <h2>Teams</h2>
+        <div id="teamNameInputs" class="form-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Log a match result</h2>
+        <form id="matchForm" class="form-grid">
+          <label class="field">
+            <span>Team A</span>
+            <select id="mTeamA"></select>
+          </label>
+          <label class="field">
+            <span>Team A runs / overs</span>
+            <div class="input-pair">
+              <input type="number" id="mARuns" placeholder="Runs" min="0" required>
+              <input type="number" id="mAOvers" placeholder="Overs" min="0" step="0.1" required>
+            </div>
+          </label>
+          <label class="field">
+            <span>Team B</span>
+            <select id="mTeamB"></select>
+          </label>
+          <label class="field">
+            <span>Team B runs / overs</span>
+            <div class="input-pair">
+              <input type="number" id="mBRuns" placeholder="Runs" min="0" required>
+              <input type="number" id="mBOvers" placeholder="Overs" min="0" step="0.1" required>
+            </div>
+          </label>
+          <label class="field">
+            <span>Result</span>
+            <select id="mResult">
+              <option value="A">Team A won</option>
+              <option value="B">Team B won</option>
+              <option value="N">No result / tie</option>
+            </select>
+          </label>
+          <div class="field field-full">
+            <button type="submit" class="btn btn-primary">Add result</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Points table</h2>
+        <div class="table-wrap">
+          <table class="points-table" id="pointsTable">
+            <thead>
+              <tr><th>#</th><th>Team</th><th>M</th><th>W</th><th>L</th><th>NR</th><th>Pts</th><th>NRR</th></tr>
+            </thead>
+            <tbody id="pointsTableBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="matchLogHint"></p>
+      </div>
+
+      <div class="card">
+        <h2>3. Qualification scenario</h2>
+        <p class="hint">Pick a team and a points target (e.g. typical cut-line) to see what's needed.</p>
+        <form id="qualForm" class="form-grid">
+          <label class="field">
+            <span>Team</span>
+            <select id="qTeam"></select>
+          </label>
+          <label class="field">
+            <span>Matches remaining for this team</span>
+            <input type="number" id="qMatchesLeft" min="0" required>
+          </label>
+          <label class="field">
+            <span>Target points to qualify</span>
+            <input type="number" id="qTargetPts" min="0" required>
+          </label>
+          <div class="field field-full">
+            <button type="submit" class="btn btn-primary">Check scenario</button>
+          </div>
+        </form>
+        <div id="qualResult"></div>
+      </div>
+
+      <div class="card">
+        <h2>Tournament summary</h2>
+        <div id="tourneySummary"></div>
+      </div>
+    </div>
+
+    <div class="ad-slot ad-bottom" data-ad-slot="tourney-bottom">Ad slot</div>
+  </div>
+</section>
+
+<!-- ============ 404 VIEW ============ -->
+<section class="view" id="view-404" data-view>
+  <div class="page-head">
+    <h1>Page not found</h1>
+    <p>That calculator doesn't exist yet. <a href="#/" data-link>Back to home.</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <span class="brand-mark small">CB</span>
+      <span class="footer-brand">Crickbar</span>
+      <p>Smart cricket calculations in seconds. Built for fans, captains, fantasy players and scorers.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#/" data-link>Home</a>
+      <a href="#/tools" data-link>All tools</a>
+      <a href="#/tournament" data-link>Tournament Mode</a>
+    </div>
+  </div>
+  <p class="footer-note">Crickbar is an independent fan-made analytics tool. DLS figures are simplified estimates and are not the official ICC Duckworth–Lewis–Stern method.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
